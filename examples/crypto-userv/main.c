@@ -172,12 +172,12 @@ __usercall(
 
   if (!reclaim)
   {
-    const uint32_t descriptors[] = {
-      (uint32_t) argb_input, ARG_BUFFER_INPUT_LEN | 0b10000000,
-      (uint32_t) argb_aad, ARG_BUFFER_AAD_LEN | 0b10000000,
-      (uint32_t) argb_key, ARG_BUFFER_KEY_LEN | 0b10000000,
-      (uint32_t) argb_nonce, ARG_BUFFER_NONCE_LEN | 0b10000000,
-      (uint32_t) argb_tag, ARG_BUFFER_TAG_LEN | 0b10000000,
+    uint32_t descriptors[] = {
+      (uint32_t) argb_input, ARG_BUFFER_INPUT_LEN | (1UL << 31),
+      (uint32_t) argb_aad, ARG_BUFFER_AAD_LEN | (1UL << 31),
+      (uint32_t) argb_key, ARG_BUFFER_KEY_LEN | (1UL << 31),
+      (uint32_t) argb_nonce, ARG_BUFFER_NONCE_LEN | (1UL << 31),
+      (uint32_t) argb_tag, ARG_BUFFER_TAG_LEN | (1UL << 31),
 
       (uint32_t) resb_output, ARG_BUFFER_OUTPUT_LEN,
       (uint32_t) resb_tag, ARG_BUFFER_TAG_LEN,
@@ -190,12 +190,12 @@ __usercall(
   }
   else
   {
-    const uint32_t descriptors[] = {
-      0, 0,
-      0, 0,
-      0, 0,
-      0, 0,
-      0, 0,
+    const uint32_t descriptors[] = { 
+      0, (1UL << 31),
+      0, (1UL << 31),
+      0, (1UL << 31),
+      0, (1UL << 31),
+      0, (1UL << 31),
 
       0, 0,
       0, 0,
